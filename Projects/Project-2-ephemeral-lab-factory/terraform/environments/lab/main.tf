@@ -30,3 +30,16 @@ module "network" {
   admin_cidrs  = var.admin_cidrs
   client_cidrs = var.client_cidrs
 }
+
+module "lab_instance" {
+  source            = "../../modules/lab_instance"
+  owner             = var.owner
+  environment       = var.environment
+  profile           = var.profile
+  expires_at        = var.expires_at
+  instance_count    = var.instance_count
+  subnet_id         = module.network.subnet_id
+  security_group_id = module.network.security_group_id
+  app_port          = module.network.app_port
+  public_key        = file(pathexpand("~/.ssh/project2_lab.pub"))
+}

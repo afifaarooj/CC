@@ -38,3 +38,8 @@ variable "admin_cidrs" {
 variable "client_cidrs" {
   type = list(string)
 }
+
+variable "instance_count" {
+  type    = number
+  default = 1
+}

@@ -9,3 +9,7 @@ output "subnet_id" {
 output "security_group_id" {
   value = module.network.security_group_id
 }
+
+output "instances" {
+  value = module.lab_instance.instances
+}
