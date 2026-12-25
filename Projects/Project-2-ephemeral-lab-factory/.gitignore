@@ -1,0 +1,16 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfstate.d/
+*.tfplan
+terraform.tfvars
+*.tfvars
+*.tfvars.json
+*.pem
+*.key
+*.crt
+.aws/
+.env
+__pycache__/
+*.log
+lab-records/
