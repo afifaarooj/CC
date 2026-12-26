@@ -54,6 +54,11 @@ resource "aws_instance" "lab" {
     ignore_changes = [ami]
 
     precondition {
+      condition     = terraform.workspace == local.lab_id
+      error_message = "Workspace and lab ID do not match."
+    }
+
+    precondition {
       condition     = timecmp(var.expires_at, plantimestamp()) > 0
       error_message = "expires_at must be in the future."
     }

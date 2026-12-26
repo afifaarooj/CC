@@ -1,0 +1,6 @@
+owner        = "team-03"
+environment  = "dev"
+profile      = "web"
+expires_at   = "2027-01-10T12:00:00Z"
+admin_cidrs  = ["203.0.113.10/32"]
+client_cidrs = ["203.0.113.10/32"]
