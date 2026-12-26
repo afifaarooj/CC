@@ -1,0 +1,12 @@
+- name: Create web root
+  ansible.builtin.file:
+    path: /var/www/lab
+    state: directory
+    mode: "0755"
+
+- name: Publish landing page
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /var/www/lab/index.html
+    mode: "0644"
+  notify: Report page change

@@ -1,0 +1,32 @@
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Configure lab site
+  ansible.builtin.template:
+    src: lab.conf.j2
+    dest: /etc/nginx/sites-available/lab
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Enable lab site
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/lab
+    dest: /etc/nginx/sites-enabled/lab
+    state: link
+  notify: Reload nginx
+
+- name: Disable default site
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Reload nginx
+
+- name: Start Nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true

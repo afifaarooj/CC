@@ -1,0 +1,4 @@
+- name: Reload nginx for php
+  ansible.builtin.service:
+    name: nginx
+    state: reloaded
