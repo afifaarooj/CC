@@ -1,0 +1,23 @@
+- name: Common setup
+  hosts: all
+  become: true
+  roles:
+    - common
+
+- name: Web profile
+  hosts: profile_web
+  become: true
+  roles:
+    - web
+
+- name: PHP profile
+  hosts: profile_php
+  become: true
+  roles:
+    - php
+
+- name: DevOps profile
+  hosts: profile_devops
+  become: true
+  roles:
+    - devops

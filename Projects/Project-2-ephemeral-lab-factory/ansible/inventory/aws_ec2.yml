@@ -1,0 +1,24 @@
+plugin: amazon.aws.aws_ec2
+regions:
+  - ap-south-1
+filters:
+  tag:Owner: "{{ lookup('env', 'LAB_OWNER') }}"
+  tag:Environment: "{{ lookup('env', 'LAB_ENV') }}"
+  instance-state-name: running
+hostnames:
+  - instance-id
+strict: true
+compose:
+  ansible_host: public_ip_address
+  ansible_user: "'ubuntu'"
+  ansible_ssh_private_key_file: "'~/.ssh/project2_lab'"
+  ansible_ssh_common_args: "'-o StrictHostKeyChecking=accept-new'"
+  lab_owner: tags.Owner
+  lab_environment: tags.Environment
+  lab_profile: tags.Profile
+  lab_expires_at: tags.ExpiresAt
+keyed_groups:
+  - key: tags.Profile
+    prefix: profile
+  - key: tags.Environment
+    prefix: env

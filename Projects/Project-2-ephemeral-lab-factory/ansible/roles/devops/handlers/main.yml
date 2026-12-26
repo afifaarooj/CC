@@ -1,0 +1,3 @@
+- name: Recreate lab containers
+  ansible.builtin.command: docker compose -f /opt/lab/compose.yml up -d --force-recreate
+  changed_when: true

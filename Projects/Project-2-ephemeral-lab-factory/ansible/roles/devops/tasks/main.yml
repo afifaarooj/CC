@@ -1,0 +1,30 @@
+- name: Install Docker and Compose
+  ansible.builtin.apt:
+    name: [docker.io, docker-compose-v2]
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Start Docker
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true
+
+- name: Create Compose directory
+  ansible.builtin.file:
+    path: /opt/lab
+    state: directory
+    mode: "0755"
+
+- name: Write Compose file
+  ansible.builtin.template:
+    src: compose.yml.j2
+    dest: /opt/lab/compose.yml
+    mode: "0644"
+  notify: Recreate lab containers
+
+- name: Run landing page service
+  ansible.builtin.command: docker compose -f /opt/lab/compose.yml up -d
+  register: compose
+  changed_when: compose.stderr is search('Created|Started|Recreated')

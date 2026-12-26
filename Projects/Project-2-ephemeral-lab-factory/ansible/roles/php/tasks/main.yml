@@ -1,0 +1,42 @@
+- name: Install Nginx and PHP-FPM
+  ansible.builtin.apt:
+    name: [nginx, php-fpm]
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Publish PHP page
+  ansible.builtin.copy:
+    dest: /var/www/lab/index.php
+    mode: "0644"
+    content: |
+      <?php
+      readfile('/var/www/lab/index.html');
+      echo '<p>PHP version: ' . PHP_VERSION . '</p>';
+
+- name: Configure lab site
+  ansible.builtin.template:
+    src: lab.conf.j2
+    dest: /etc/nginx/sites-available/lab
+    mode: "0644"
+  notify: Reload nginx for php
+
+- name: Enable lab site
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/lab
+    dest: /etc/nginx/sites-enabled/lab
+    state: link
+  notify: Reload nginx for php
+
+- name: Disable default site
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify: Reload nginx for php
+
+- name: Start services
+  ansible.builtin.service:
+    name: "{{ item }}"
+    state: started
+    enabled: true
+  loop: [php8.3-fpm, nginx]
