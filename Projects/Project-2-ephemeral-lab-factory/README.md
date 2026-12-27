@@ -18,6 +18,8 @@ flowchart LR
   end
 ```
 
+**Directories:** `terraform/` modules and lab root; `ansible/` inventory, playbook and roles; `scripts/` lifecycle automation; `screenshots/` evidence; `docs/` extra notes; `report/` PDF report.
+
 ## 2. Prerequisites and deployment sequence
 - Ubuntu controller with Terraform, AWS CLI v2, Ansible, python3-boto3, amazon.aws collection, curl and cron
 - AWS credentials configured with `aws configure` (never committed)
