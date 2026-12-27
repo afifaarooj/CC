@@ -175,5 +175,14 @@ An AI assistant (Claude) was used for guidance and script drafting. The commands
 ### project2_part4_section2_before
 ![project2_part4_section2_before](screenshots/project2_part4_section2_before.png)
 
+### project2_part5_aws_cleanup
+![project2_part5_aws_cleanup](screenshots/project2_part5_aws_cleanup.png)
+
 ### project2_part5_final_demo
 ![project2_part5_final_demo](screenshots/project2_part5_final_demo.png)
+
+### project2_part5_readme_report
+![project2_part5_readme_report](screenshots/project2_part5_readme_report.png)
+
+### project2_part5_terraform_destroy
+![project2_part5_terraform_destroy](screenshots/project2_part5_terraform_destroy.png)
